@@ -2,7 +2,7 @@
   "name": "p4-language",
   "displayName": "P4 Language",
   "description": "P4 language support with LSP integration",
-  "version": "0.1.8",
+  "version": "0.1.11",
   "publisher": "p4-lsp",
   "license": "MPL-2.0",
   "repository": {
@@ -47,16 +47,17 @@
       {
         "language": "p4",
         "scopes": {
-          "keyword": ["keyword.control.p4", "keyword.other.p4"],
-          "type": ["storage.type.p4", "entity.name.type.p4"],
-          "function": ["entity.name.function.p4"],
-          "method": ["entity.name.function.member.p4"],
-          "variable": ["variable.other.p4"],
-          "parameter": ["variable.parameter.p4"],
-          "macro": ["keyword.control.directive.p4"],
-          "number": ["constant.numeric.p4"],
-          "string": ["string.quoted.double.p4"],
-          "operator": ["keyword.operator.p4"]
+          "keyword": ["keyword.control", "keyword.other", "keyword.control.p4", "keyword.other.p4"],
+          "type": ["storage.type", "entity.name.type", "storage.type.p4", "entity.name.type.p4"],
+          "function": ["entity.name.function", "entity.name.function.p4"],
+          "method": ["entity.name.function.member", "entity.name.function.member.p4"],
+          "variable": ["variable.other", "variable.other.p4"],
+          "parameter": ["variable.parameter", "variable.parameter.p4"],
+          "macro": ["entity.name.function.macro", "entity.name.constant.preprocessor", "keyword.control.directive", "keyword.control.directive.p4"],
+          "number": ["constant.numeric", "constant.numeric.p4"],
+          "string": ["string.quoted.double", "string.quoted.double.p4"],
+          "operator": ["keyword.operator", "keyword.operator.p4"],
+          "struct": ["entity.name.type", "entity.name.type.p4", "entity.name.class", "entity.name.class.p4"]
         }
       }
     ],

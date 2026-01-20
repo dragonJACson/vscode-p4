@@ -7,6 +7,7 @@
     { "include": "#preprocessor" },
     { "include": "#keywords" },
     { "include": "#types" },
+    { "include": "#macros" },
     { "include": "#constants" },
     { "include": "#strings" },
     { "include": "#numbers" },
@@ -31,42 +32,69 @@
     "preprocessor": {
       "patterns": [
         {
-          "name": "keyword.control.directive.p4",
-          "match": "^\\s*#\\s*(include|define|ifdef|ifndef|endif|else|elif|undef)\\b"
-        },
-        {
-          "name": "string.quoted.other.lt-gt.include.p4",
-          "begin": "<",
-          "end": ">",
+          "name": "meta.preprocessor.include.p4",
+          "begin": "^\\s*(#\\s*include)\\b",
+          "end": "(?=(?://|/\\*))|(?<!\\\\)(?=\\n)",
           "beginCaptures": {
-            "0": { "name": "punctuation.definition.string.begin.p4" }
-          },
-          "endCaptures": {
-            "0": { "name": "punctuation.definition.string.end.p4" }
+            "1": { "name": "keyword.control.directive.include.p4" }
           },
           "patterns": [
             {
               "name": "string.quoted.other.lt-gt.include.p4",
-              "match": "[^>]+"
+              "begin": "<",
+              "end": ">",
+              "beginCaptures": {
+                "0": { "name": "punctuation.definition.string.begin.p4" }
+              },
+              "endCaptures": {
+                "0": { "name": "punctuation.definition.string.end.p4" }
+              }
+            },
+            {
+              "name": "string.quoted.double.include.p4",
+              "begin": "\"",
+              "end": "\"",
+              "beginCaptures": {
+                "0": { "name": "punctuation.definition.string.begin.p4" }
+              },
+              "endCaptures": {
+                "0": { "name": "punctuation.definition.string.end.p4" }
+              }
             }
           ]
         },
         {
-          "name": "string.quoted.double.include.p4",
-          "begin": "\"",
-          "end": "\"",
+          "name": "meta.preprocessor.define.p4",
+          "begin": "^\\s*(#\\s*define)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "end": "(?=(?://|/\\*))|(?<!\\\\)(?=\\n)",
           "beginCaptures": {
-            "0": { "name": "punctuation.definition.string.begin.p4" }
-          },
-          "endCaptures": {
-            "0": { "name": "punctuation.definition.string.end.p4" }
+            "1": { "name": "keyword.control.directive.define.p4" },
+            "2": { "name": "entity.name.constant.preprocessor.p4" }
           },
           "patterns": [
             {
-              "name": "string.quoted.double.include.p4",
-              "match": "[^\"]+"
-            }
+              "name": "constant.character.escape.line-continuation.p4",
+              "match": "\\\\$"
+            },
+            { "include": "#comments" },
+            { "include": "#keywords" },
+            { "include": "#types" },
+            { "include": "#constants" },
+            { "include": "#strings" },
+            { "include": "#operators" }
           ]
+        },
+        {
+          "name": "keyword.control.directive.p4",
+          "match": "^\\s*(#\\s*(?:ifdef|ifndef|endif|else|elif|undef))\\b"
+        }
+      ]
+    },
+    "macros": {
+      "patterns": [
+        {
+          "name": "entity.name.constant.preprocessor.p4",
+          "match": "\\b[A-Z][A-Z0-9_]{2,}\\b"
         }
       ]
     },
@@ -74,11 +102,11 @@
       "patterns": [
         {
           "name": "keyword.control.p4",
-          "match": "\\b(if|else|return|transition|select|switch|default)\\b"
+          "match": "\\b(if|else|return|transition|select|switch|default|exit)\\b"
         },
         {
           "name": "keyword.other.p4",
-          "match": "\\b(action|actions|apply|control|default_action|entries|exact|extern|header|in|inout|key|lpm|out|package|parser|range|size|state|struct|table|ternary|optional|typedef|const)\\b"
+          "match": "\\b(abstract|action|actions|apply|control|const|default_action|entries|enum|exact|extern|header|header_union|in|inout|key|list|lpm|match_kind|out|package|parser|range|size|state|struct|table|ternary|optional|this|tuple|type|typedef|value_set|verify|void)\\b"
         },
         {
           "name": "keyword.other.direction.p4",
@@ -160,7 +188,7 @@
       "patterns": [
         {
           "name": "keyword.operator.p4",
-          "match": "(==|!=|<=|>=|<|>|&&|\\|\\||!|&|\\||\\^|~|<<|>>|\\+|-|\\*|/|%|=|&&&)"
+          "match": "(==|!=|<=|>=|<<|>>|&&|\\|\\||\\|\\+\\||\\|-\\||\\+\\+|::|\\?:|<|>|!|&|\\||\\^|~|\\+|-|\\*|/|%|=|&&&)"
         }
       ]
     },
