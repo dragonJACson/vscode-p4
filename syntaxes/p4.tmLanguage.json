@@ -50,6 +50,23 @@
               "match": "[^>]+"
             }
           ]
+        },
+        {
+          "name": "string.quoted.double.include.p4",
+          "begin": "\"",
+          "end": "\"",
+          "beginCaptures": {
+            "0": { "name": "punctuation.definition.string.begin.p4" }
+          },
+          "endCaptures": {
+            "0": { "name": "punctuation.definition.string.end.p4" }
+          },
+          "patterns": [
+            {
+              "name": "string.quoted.double.include.p4",
+              "match": "[^\"]+"
+            }
+          ]
         }
       ]
     },

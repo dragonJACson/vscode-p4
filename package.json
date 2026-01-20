@@ -2,7 +2,7 @@
   "name": "p4-language",
   "displayName": "P4 Language",
   "description": "P4 language support with LSP integration",
-  "version": "0.1.1",
+  "version": "0.1.8",
   "publisher": "p4-lsp",
   "license": "MPL-2.0",
   "repository": {
@@ -16,6 +16,7 @@
     "Programming Languages"
   ],
   "activationEvents": [
+    "onStartupFinished",
     "onLanguage:p4",
     "onCommand:p4.lsp.restart",
     "onCommand:p4.lsp.showOutput"
