@@ -1,0 +1,104 @@
+{
+  "name": "p4-language",
+  "displayName": "P4 Language",
+  "description": "P4 language support with LSP integration",
+  "version": "0.1.1",
+  "publisher": "p4-lsp",
+  "license": "MPL-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/oxidecomputer/p4"
+  },
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onLanguage:p4",
+    "onCommand:p4.lsp.restart",
+    "onCommand:p4.lsp.showOutput"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "p4",
+        "aliases": [
+          "P4",
+          "p4"
+        ],
+        "extensions": [
+          ".p4"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "p4",
+        "scopeName": "source.p4",
+        "path": "./syntaxes/p4.tmLanguage.json"
+      }
+    ],
+    "semanticTokenScopes": [
+      {
+        "language": "p4",
+        "scopes": {
+          "keyword": ["keyword.control.p4", "keyword.other.p4"],
+          "type": ["storage.type.p4", "entity.name.type.p4"],
+          "function": ["entity.name.function.p4"],
+          "method": ["entity.name.function.member.p4"],
+          "variable": ["variable.other.p4"],
+          "parameter": ["variable.parameter.p4"],
+          "macro": ["keyword.control.directive.p4"],
+          "number": ["constant.numeric.p4"],
+          "string": ["string.quoted.double.p4"],
+          "operator": ["keyword.operator.p4"]
+        }
+      }
+    ],
+    "commands": [
+      {
+        "command": "p4.lsp.restart",
+        "title": "P4: Restart Language Server"
+      },
+      {
+        "command": "p4.lsp.showOutput",
+        "title": "P4: Show Language Server Output"
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "P4 Language",
+      "properties": {
+        "p4.lsp.path": {
+          "type": "string",
+          "default": "p4-lsp",
+          "description": "Path to the p4-lsp executable"
+        },
+        "p4.lsp.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable/disable the P4 language server"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.75.0",
+    "typescript": "^5.0.0",
+    "@vscode/vsce": "^2.22.0"
+  }
+}
