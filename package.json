@@ -2,7 +2,7 @@
   "name": "p4-language",
   "displayName": "P4 Language",
   "description": "P4 language support with LSP integration",
-  "version": "0.1.11",
+  "version": "0.1.20",
   "publisher": "p4-lsp",
   "license": "MPL-2.0",
   "repository": {
@@ -49,6 +49,7 @@
         "scopes": {
           "keyword": ["keyword.control", "keyword.other", "keyword.control.p4", "keyword.other.p4"],
           "type": ["storage.type", "entity.name.type", "storage.type.p4", "entity.name.type.p4"],
+          "typeParameter": ["entity.name.type.parameter", "entity.name.type.parameter.p4", "storage.type.template", "storage.type.template.p4"],
           "function": ["entity.name.function", "entity.name.function.p4"],
           "method": ["entity.name.function.member", "entity.name.function.member.p4"],
           "variable": ["variable.other", "variable.other.p4"],
