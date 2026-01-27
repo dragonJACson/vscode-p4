@@ -2,7 +2,7 @@
   "name": "p4-language",
   "displayName": "P4 Language",
   "description": "P4 language support with LSP integration",
-  "version": "0.1.20",
+  "version": "0.1.21",
   "publisher": "p4-lsp",
   "license": "MPL-2.0",
   "repository": {

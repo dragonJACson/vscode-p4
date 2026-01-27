@@ -16,12 +16,19 @@ let traceOutputChannel: vscode.OutputChannel | undefined;
 let statusItem: vscode.LanguageStatusItem | undefined;
 let restartInProgress = false;
 let restartQueued = false;
+let serverVersion: string | undefined;
+let indexingDetail: string | undefined;
+let indexingBusy = false;
 
 function log(message: string) {
     if (!outputChannel) {
         outputChannel = vscode.window.createOutputChannel('P4 Language Server');
     }
     outputChannel.appendLine(message);
+}
+
+function statusDetail(): string {
+    return [indexingDetail, serverVersion].filter((v) => v && v.length > 0).join(' • ');
 }
 
 function updateStatus(
@@ -47,6 +54,9 @@ async function stopClient(): Promise<void> {
     log('Stopping P4 Language Server');
     const c = client;
     client = undefined;
+    indexingBusy = false;
+    indexingDetail = undefined;
+    serverVersion = undefined;
     try {
         await c.stop();
     } catch (e: any) {
@@ -226,11 +236,28 @@ async function startClient(context: vscode.ExtensionContext): Promise<void> {
         client.onDidChangeState(({ newState }) => {
             if (newState === State.Running) {
                 const version = client?.initializeResult?.serverInfo?.version;
-                updateStatus('Running', vscode.LanguageStatusSeverity.Information, false, version);
+                serverVersion = version;
+                updateStatus('Running', vscode.LanguageStatusSeverity.Information, indexingBusy, statusDetail());
                 return;
             }
             if (newState === State.Stopped) {
+                indexingBusy = false;
+                indexingDetail = undefined;
+                serverVersion = undefined;
                 updateStatus('Stopped', vscode.LanguageStatusSeverity.Information);
+            }
+        });
+        client.onNotification('p4/indexStatus', (params: any) => {
+            if (!statusItem) {
+                return;
+            }
+            if (!params || typeof params.busy !== 'boolean') {
+                return;
+            }
+            indexingBusy = params.busy;
+            indexingDetail = typeof params.detail === 'string' ? params.detail : undefined;
+            if (client && client.state === State.Running) {
+                updateStatus('Running', vscode.LanguageStatusSeverity.Information, indexingBusy, statusDetail());
             }
         });
         await client.start();
