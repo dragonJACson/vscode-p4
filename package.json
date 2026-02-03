@@ -2,7 +2,7 @@
   "name": "p4-language",
   "displayName": "P4 Language",
   "description": "P4 language support with LSP integration",
-  "version": "0.1.21",
+  "version": "0.1.25",
   "publisher": "p4-lsp",
   "license": "MPL-2.0",
   "repository": {
@@ -16,10 +16,7 @@
     "Programming Languages"
   ],
   "activationEvents": [
-    "onStartupFinished",
-    "onLanguage:p4",
-    "onCommand:p4.lsp.restart",
-    "onCommand:p4.lsp.showOutput"
+    "onStartupFinished"
   ],
   "main": "./out/extension.js",
   "contributes": {
@@ -57,8 +54,30 @@
           "macro": ["entity.name.function.macro", "entity.name.constant.preprocessor", "keyword.control.directive", "keyword.control.directive.p4"],
           "number": ["constant.numeric", "constant.numeric.p4"],
           "string": ["string.quoted.double", "string.quoted.double.p4"],
-          "operator": ["keyword.operator", "keyword.operator.p4"],
-          "struct": ["entity.name.type", "entity.name.type.p4", "entity.name.class", "entity.name.class.p4"]
+          "operator": [
+            "punctuation.separator.operator",
+            "punctuation.separator",
+            "punctuation"
+          ],
+          "class": [
+            "entity.name.class",
+            "entity.name.class.p4",
+            "entity.name.type",
+            "entity.name.type.p4"
+          ],
+          "struct": ["entity.name.type", "entity.name.type.p4", "entity.name.class", "entity.name.class.p4"],
+          "enum": [
+            "entity.name.type.enum",
+            "entity.name.type.enum.p4",
+            "entity.name.type",
+            "entity.name.type.p4"
+          ],
+          "enumMember": [
+            "variable.other.enummember",
+            "variable.other.enummember.p4",
+            "constant.other.enum",
+            "constant.other.enum.p4"
+          ]
         }
       }
     ],

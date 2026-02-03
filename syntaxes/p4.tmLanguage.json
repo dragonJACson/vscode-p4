@@ -187,7 +187,7 @@
     "operators": {
       "patterns": [
         {
-          "name": "keyword.operator.p4",
+          "name": "punctuation.separator.operator.p4",
           "match": "(==|!=|<=|>=|<<|>>|&&|\\|\\||\\|\\+\\||\\|-\\||\\+\\+|::|\\?:|<|>|!|&|\\||\\^|~|\\+|-|\\*|/|%|=|&&&)"
         }
       ]
