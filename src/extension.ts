@@ -9,6 +9,7 @@ import {
     State,
     TransportKind
 } from 'vscode-languageclient/node';
+import { InactiveRegionsFeature, NotificationType as InactiveRegionsNotification } from './inactive-regions';
 
 let client: LanguageClient | undefined;
 let outputChannel: vscode.OutputChannel | undefined;
@@ -231,6 +232,15 @@ async function startClient(context: vscode.ExtensionContext): Promise<void> {
         serverOptions,
         clientOptions
     );
+    const inactiveRegionsFeature = new InactiveRegionsFeature(context, client);
+    client.registerFeature(inactiveRegionsFeature);
+    client.onNotification(
+        InactiveRegionsNotification,
+        inactiveRegionsFeature.handleNotification.bind(inactiveRegionsFeature)
+    );
+    context.subscriptions.push({
+        dispose: () => inactiveRegionsFeature.clear()
+    });
 
     try {
         client.onDidChangeState(({ newState }) => {

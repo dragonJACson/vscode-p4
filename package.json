@@ -2,7 +2,7 @@
   "name": "p4-language",
   "displayName": "P4 Language",
   "description": "P4 language support with LSP integration",
-  "version": "0.1.25",
+  "version": "0.1.28",
   "publisher": "p4-lsp",
   "license": "MPL-2.0",
   "repository": {
@@ -59,6 +59,11 @@
             "punctuation.separator",
             "punctuation"
           ],
+          "property": [
+            "variable.other.property",
+            "variable.other.member",
+            "variable.other"
+          ],
           "class": [
             "entity.name.class",
             "entity.name.class.p4",
@@ -104,9 +109,32 @@
           "type": "boolean",
           "default": true,
           "description": "Enable/disable the P4 language server"
+        },
+        "p4.lsp.inactiveRegions.useBackgroundHighlight": {
+          "type": "boolean",
+          "default": false,
+          "description": "Highlight inactive regions with a background color instead of opacity"
+        },
+        "p4.lsp.inactiveRegions.opacity": {
+          "type": "number",
+          "default": 0.5,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Opacity of inactive regions (used when background highlighting is disabled)"
         }
       }
-    }
+    },
+    "colors": [
+      {
+        "id": "p4lsp.inactiveRegions.background",
+        "description": "Background color of inactive P4 code regions",
+        "defaults": {
+          "dark": "#2c313a",
+          "light": "#eaeef2",
+          "highContrast": "#000000"
+        }
+      }
+    ]
   },
   "scripts": {
     "vscode:prepublish": "npm run compile",
