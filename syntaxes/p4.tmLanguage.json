@@ -106,7 +106,7 @@
         },
         {
           "name": "keyword.other.p4",
-          "match": "\\b(abstract|action|actions|apply|control|const|default_action|entries|enum|exact|extern|header|header_union|in|inout|key|list|lpm|match_kind|out|package|parser|range|size|state|struct|table|ternary|optional|this|tuple|type|typedef|value_set|verify|void)\\b"
+          "match": "\\b(abstract|action|apply|control|const|entries|enum|exact|extern|header|header_union|in|inout|list|lpm|match_kind|out|package|parser|range|size|state|struct|table|ternary|optional|this|tuple|type|typedef|value_set|verify|void)\\b"
         },
         {
           "name": "keyword.other.direction.p4",
