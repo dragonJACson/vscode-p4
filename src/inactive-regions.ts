@@ -79,12 +79,15 @@ export class InactiveRegionsFeature implements vscodelc.StaticFeature {
     );
   }
 
-  handleNotification(params: InactiveRegionsParams) {
+  async handleNotification(params: InactiveRegionsParams) {
     const filePath = vscode.Uri.parse(params.textDocument.uri, true).fsPath;
     const ranges: vscode.Range[] = params.regions.map((r) =>
       this.client.protocol2CodeConverter.asRange(r)
     );
     this.files.set(filePath, ranges);
+    if (!this.decorationType) {
+      await this.updateDecorationType();
+    }
     this.applyHighlights(filePath);
   }
 
